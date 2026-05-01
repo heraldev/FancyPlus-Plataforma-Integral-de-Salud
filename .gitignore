@@ -1,0 +1,7 @@
+# Ignorar dependencias de Node.js
+node_modules/
+dist/
+build/
+.env
+*.log
+.DS_Store

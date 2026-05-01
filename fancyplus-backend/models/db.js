@@ -1,0 +1,24 @@
+const mysql = require('mysql2/promise');
+const dotenv = require('dotenv');
+dotenv.config();
+
+const db = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
+
+// Verificar la conexión al obtener una conexión de prueba
+(async () => {
+  try {
+    const connection = await db.getConnection();
+    console.log('Conectado a la base de datos Mysql');
+    connection.release();
+  } catch (error) {
+    console.error('Error conectando a la base de datos:', error.message);
+  }
+})();
+
+module.exports = db;
+
